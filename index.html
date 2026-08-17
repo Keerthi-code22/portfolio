@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Travel Booking Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            ✈️
+
+            <span>
+                TravelGo
+            </span>
+
+        </div>
+
+
+        <nav>
+
+            <button
+                class="nav-item active"
+                onclick="showDashboard()"
+            >
+
+                🏠
+
+                <span>
+                    Dashboard
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showFlights()"
+            >
+
+                ✈️
+
+                <span>
+                    Flights
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showHotels()"
+            >
+
+                🏨
+
+                <span>
+                    Hotels
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showBookings()"
+            >
+
+                🎫
+
+                <span>
+                    My Bookings
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showFavorites()"
+            >
+
+                ❤️
+
+                <span>
+                    Favorites
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showProfile()"
+            >
+
+                👤
+
+                <span>
+                    Profile
+                </span>
+
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <button
+                class="nav-item"
+                onclick="toggleDarkMode()"
+            >
+
+                🌙
+
+                <span>
+                    Dark Mode
+                </span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div>
+
+                <h1>
+                    Explore the World 🌍
+                </h1>
+
+                <p>
+                    Find your perfect destination
+                    and book your next adventure.
+                </p>
+
+            </div>
+
+
+            <div class="profile-mini">
+
+                <div class="avatar">
+                    👤
+                </div>
+
+                <span>
+                    Traveler
+                </span>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================
+             DASHBOARD
+        ====================================== -->
+
+        <section
+            id="dashboard-section"
+        >
+
+
+            <!-- SEARCH -->
+
+            <div class="search-panel">
+
+                <div class="search-field">
+
+                    <label>
+                        📍 Destination
+                    </label>
+
+                    <input
+                        type="text"
+                        id="destination-input"
+                        placeholder="Where do you want to go?"
+                    >
+
+                </div>
+
+
+                <div class="search-field">
+
+                    <label>
+                        📅 Check-in
+                    </label>
+
+                    <input
+                        type="date"
+                        id="checkin"
+                    >
+
+                </div>
+
+
+                <div class="search-field">
+
+                    <label>
+                        📅 Check-out
+                    </label>
+
+                    <input
+                        type="date"
+                        id="checkout"
+                    >
+
+                </div>
+
+
+                <div class="search-field">
+
+                    <label>
+                        👥 Guests
+                    </label>
+
+                    <select id="guests">
+
+                        <option value="1">
+                            1 Guest
+                        </option>
+
+                        <option value="2">
+                            2 Guests
+                        </option>
+
+                        <option value="3">
+                            3 Guests
+                        </option>
+
+                        <option value="4">
+                            4 Guests
+                        </option>
+
+                        <option value="5">
+                            5+ Guests
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    class="search-btn"
+                    onclick="searchDestinations()"
+                >
+
+                    🔍 Search
+
+                </button>
+
+            </div>
+
+
+
+            <!-- POPULAR DESTINATIONS -->
+
+            <div class="section-header">
+
+                <h2>
+                    Popular Destinations
+                </h2>
+
+                <button
+                    onclick="showAllDestinations()"
+                    class="see-all"
+                >
+                    See All
+                </button>
+
+            </div>
+
+
+            <div
+                id="destination-container"
+                class="destination-grid"
+            >
+
+            </div>
+
+
+
+            <!-- SPECIAL OFFERS -->
+
+            <div class="section-header">
+
+                <h2>
+                    Special Offers 🎁
+                </h2>
+
+            </div>
+
+
+            <div class="offers">
+
+                <div class="offer-card">
+
+                    <div>
+
+                        <span class="offer-tag">
+                            30% OFF
+                        </span>
+
+                        <h2>
+                            Summer Escape
+                        </h2>
+
+                        <p>
+                            Get amazing discounts
+                            on selected destinations.
+                        </p>
+
+                        <button
+                            onclick="showAllDestinations()"
+                        >
+                            Explore Now
+                        </button>
+
+                    </div>
+
+                    <span class="offer-icon">
+                        🏖️
+                    </span>
+
+                </div>
+
+
+                <div class="offer-card">
+
+                    <div>
+
+                        <span class="offer-tag">
+                            LIMITED OFFER
+                        </span>
+
+                        <h2>
+                            Weekend Getaway
+                        </h2>
+
+                        <p>
+                            Book your weekend trip
+                            and save more.
+                        </p>
+
+                        <button
+                            onclick="showAllDestinations()"
+                        >
+                            Book Now
+                        </button>
+
+                    </div>
+
+                    <span class="offer-icon">
+                        🏝️
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- TRAVEL STATS -->
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <span>
+                        🌍
+                    </span>
+
+                    <div>
+
+                        <p>
+                            Destinations
+                        </p>
+
+                        <h3 id="destination-count">
+                            0
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        🎫
+                    </span>
+
+                    <div>
+
+                        <p>
+                            My Bookings
+                        </p>
+
+                        <h3 id="booking-count">
+                            0
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        ❤️
+                    </span>
+
+                    <div>
+
+                        <p>
+                            Favorites
+                        </p>
+
+                        <h3 id="favorite-count">
+                            0
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             FLIGHTS
+        ====================================== -->
+
+        <section
+            id="flights-section"
+            class="page-section hidden"
+        >
+
+            <div class="section-header">
+
+                <h2>
+                    ✈️ Available Flights
+                </h2>
+
+            </div>
+
+
+            <div
+                id="flight-container"
+                class="flight-list"
+            >
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             HOTELS
+        ====================================== -->
+
+        <section
+            id="hotels-section"
+            class="page-section hidden"
+        >
+
+            <div class="section-header">
+
+                <h2>
+                    🏨 Popular Hotels
+                </h2>
+
+            </div>
+
+
+            <div
+                id="hotel-container"
+                class="destination-grid"
+            >
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             BOOKINGS
+        ====================================== -->
+
+        <section
+            id="bookings-section"
+            class="page-section hidden"
+        >
+
+            <div class="section-header">
+
+                <h2>
+                    🎫 My Bookings
+                </h2>
+
+            </div>
+
+
+            <div
+                id="booking-container"
+                class="booking-list"
+            >
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FAVORITES
+        ====================================== -->
+
+        <section
+            id="favorites-section"
+            class="page-section hidden"
+        >
+
+            <div class="section-header">
+
+                <h2>
+                    ❤️ My Favorite Destinations
+                </h2>
+
+            </div>
+
+
+            <div
+                id="favorites-container"
+                class="destination-grid"
+            >
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             PROFILE
+        ====================================== -->
+
+        <section
+            id="profile-section"
+            class="page-section hidden"
+        >
+
+            <div class="profile-page">
+
+                <div class="big-avatar">
+                    👤
+                </div>
+
+                <h2>
+                    Traveler
+                </h2>
+
+                <p>
+                    Adventure Explorer
+                </p>
+
+
+                <div class="profile-stats">
+
+                    <div>
+
+                        <h3 id="profile-bookings">
+                            0
+                        </h3>
+
+                        <p>
+                            Bookings
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3 id="profile-favorites">
+                            0
+                        </h3>
+
+                        <p>
+                            Favorites
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================
+         BOOKING MODAL
+    ====================================== -->
+
+    <div
+        id="booking-modal"
+        class="modal hidden"
+    >
+
+        <div class="modal-content">
+
+            <button
+                class="close-btn"
+                onclick="closeBooking()"
+            >
+                ✕
+            </button>
+
+
+            <div class="modal-icon">
+                ✈️
+            </div>
+
+
+            <h2 id="modal-title">
+                Book Your Trip
+            </h2>
+
+
+            <p id="modal-description">
+                Complete your booking details.
+            </p>
+
+
+            <div class="booking-form">
+
+                <label>
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="customer-name"
+                    placeholder="Enter your name"
+                >
+
+
+                <label>
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="customer-email"
+                    placeholder="Enter your email"
+                >
+
+
+                <label>
+                    Number of Guests
+                </label>
+
+                <select id="booking-guests">
+
+                    <option>
+                        1
+                    </option>
+
+                    <option>
+                        2
+                    </option>
+
+                    <option>
+                        3
+                    </option>
+
+                    <option>
+                        4
+                    </option>
+
+                </select>
+
+
+                <button
+                    class="confirm-btn"
+                    onclick="confirmBooking()"
+                >
+                    🎫 Confirm Booking
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script
+        src="script.js"
+    ></script>
+
+
+</body>
+
+</html>
